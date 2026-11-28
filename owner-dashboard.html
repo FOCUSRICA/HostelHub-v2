@@ -1188,8 +1188,17 @@ html {
         <p id="applications-loading" class="loading">
           Loading student applications...
         </p>
+        <div class="field full">
+  <label for="application-search">Search applications</label>
+  <input
+    id="application-search"
+    type="search"
+    placeholder="Search name, hostel, reference or phone..."
+  >
+</div>
 
         <div id="application-list" class="listing-list" hidden></div>
+        const applicationSearch = document.getElementById("application-search");
 
         <div id="applications-empty" class="empty-state" hidden>
           <strong>No applications found</strong>
@@ -2495,8 +2504,17 @@ content.hidden = false;
         signoutButton.textContent = "Sign out";
       }
     });
-    document.getElementById("loading").textContent =
+   document.getElementById("loading").textContent =
   "JavaScript reached the dashboard initialization.";
+
+  applicationSearch.addEventListener("input", () => {
+    const query = applicationSearch.value.trim().toLowerCase();
+
+    for (const card of applicationList.children) {
+      const cardText = card.textContent.toLowerCase();
+      card.hidden = !cardText.includes(query);
+    }
+  });
 
    loadDashboard().catch((error) => {
   console.error("[OWNER DASHBOARD ERROR]", error);
