@@ -1017,44 +1017,42 @@ html {
   <span class="quick-action-icon">₭</span>
   <span>
     <strong>Payments</strong>
-    <small>
-      <span id="pending-payments-count">Checking...</span>
-      awaiting verification
-    </small>
+   <small>Review submitted booking fees</small>
   </span>
 </a>
 </div>
 
    
-<div class="grid">
+<div class="grid" id="overview-stats">
   <section class="card">
     <div class="card-icon" aria-hidden="true">⌂</div>
-    <h2>Hostel listings</h2>
-    <p>All accommodation listings managed by your account.</p>
+    <h2>Total hostel listings</h2>
+    <p>All properties registered under your owner account.</p>
     <span class="status" id="listing-count">Loading listings...</span>
   </section>
 
   <section class="card">
     <div class="card-icon" aria-hidden="true">✓</div>
     <h2>Active listings</h2>
-    <p>Hostels currently marked as active.</p>
-    <span class="status" id="active-listings-count">Loading...</span>
+    <p>Properties currently marked as active.</p>
+    <span class="status" id="active-listings-count">Calculating...</span>
   </section>
 
   <section class="card">
     <div class="card-icon" aria-hidden="true">▤</div>
-    <h2>Pending applications</h2>
-    <p>Student applications waiting for your review.</p>
-    <span class="status" id="pending-applications-count">Checking...</span>
+    <h2>Student applications</h2>
+    <p>All applications submitted for your hostels.</p>
+    <span class="status" id="application-count">Loading applications...</span>
   </section>
 
   <section class="card">
     <div class="card-icon" aria-hidden="true">₭</div>
     <h2>Payments to verify</h2>
-    <p>Booking fee submissions awaiting verification.</p>
+    <p>Booking fee submissions awaiting your review.</p>
     <span class="status" id="pending-payments-count">Checking...</span>
   </section>
 </div>
+
 
       <section class="panel" id="listing-form-panel">
         <div class="panel-heading">
