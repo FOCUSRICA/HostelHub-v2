@@ -1172,6 +1172,9 @@ html {
           <div>
             <h2>Student applications</h2>
             <p>Applications for hostels owned by your account.</p>
+            <span class="status" id="applications-panel-summary">
+  Loading application summary...
+</span>
           </div>
           <button
             class="button"
@@ -1268,6 +1271,9 @@ html {
 );
     const refreshButton = document.getElementById("refresh-listings-button");
     const applicationCount = document.getElementById("application-count");
+    const applicationsPanelSummary = document.getElementById(
+  "applications-panel-summary"
+);
     const pendingApplicationsCount = document.getElementById(
   "pending-applications-count"
 );
@@ -1619,6 +1625,8 @@ async function loadApplications() {
 ).length;
 
 pendingApplicationsCount.textContent = pendingApplications;
+    applicationsPanelSummary.textContent =
+  `${rows.length} total · ${pendingApplications} pending`;
 
     applicationCount.textContent =
       `${rows.length} ${rows.length === 1 ? "application" : "applications"}`;
