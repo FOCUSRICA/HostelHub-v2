@@ -192,7 +192,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(3,minmax(0,1fr));
+      grid-template-columns: repeat(4,minmax(0,1fr));
       gap: 18px;
     }
 
@@ -1025,22 +1025,36 @@ html {
 </a>
 </div>
 
-      <div class="grid">
-        <section class="card">
-          <div class="card-icon" aria-hidden="true">⌂</div>
-          <h2>My hostel listings</h2>
-          <p>View your properties, manage room availability, and update listing information.</p>
-          <span class="status" id="listing-count">Loading listings...</span>
-        </section>
-        
-        <section class="card">
-          <div class="card-icon" aria-hidden="true">▤</div>
-          <h2>Student applications</h2>
-          <p>Review applications submitted for your accommodation.</p>
-          <span class="status" id="application-count">Loading applications...</span>
-        </section>
+   
+<div class="grid">
+  <section class="card">
+    <div class="card-icon" aria-hidden="true">⌂</div>
+    <h2>Hostel listings</h2>
+    <p>All accommodation listings managed by your account.</p>
+    <span class="status" id="listing-count">Loading listings...</span>
+  </section>
 
-      </div>
+  <section class="card">
+    <div class="card-icon" aria-hidden="true">✓</div>
+    <h2>Active listings</h2>
+    <p>Hostels currently marked as active.</p>
+    <span class="status" id="active-listings-count">Loading...</span>
+  </section>
+
+  <section class="card">
+    <div class="card-icon" aria-hidden="true">▤</div>
+    <h2>Pending applications</h2>
+    <p>Student applications waiting for your review.</p>
+    <span class="status" id="pending-applications-count">Checking...</span>
+  </section>
+
+  <section class="card">
+    <div class="card-icon" aria-hidden="true">₭</div>
+    <h2>Payments to verify</h2>
+    <p>Booking fee submissions awaiting verification.</p>
+    <span class="status" id="pending-payments-count">Checking...</span>
+  </section>
+</div>
 
       <section class="panel" id="listing-form-panel">
         <div class="panel-heading">
@@ -1251,6 +1265,9 @@ html {
     const listingsLoading = document.getElementById("listings-loading");
     const listingEmpty = document.getElementById("listing-empty");
     const listingCount = document.getElementById("listing-count");
+    const activeListingsCount = document.getElementById(
+  "active-listings-count"
+);
     const refreshButton = document.getElementById("refresh-listings-button");
     const applicationCount = document.getElementById("application-count");
     const pendingApplicationsCount = document.getElementById(
@@ -1411,6 +1428,12 @@ photoInput.addEventListener("change", () => {
 
       listingCount.textContent =
         `${hostels.length} ${hostels.length === 1 ? "listing" : "listings"}`;
+      const activeListings = hostels.filter(
+  hostel => hostel.is_active === true
+).length;
+
+activeListingsCount.textContent =
+  `${activeListings} active`;
 
       listingEmpty.hidden = hostels.length !== 0;
 
