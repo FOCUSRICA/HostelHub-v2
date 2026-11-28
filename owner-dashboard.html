@@ -2507,15 +2507,6 @@ content.hidden = false;
    document.getElementById("loading").textContent =
   "JavaScript reached the dashboard initialization.";
 
-  applicationSearch.addEventListener("input", () => {
-    const query = applicationSearch.value.trim().toLowerCase();
-
-    for (const card of applicationList.children) {
-      const cardText = card.textContent.toLowerCase();
-      card.hidden = !cardText.includes(query);
-    }
-  });
-
    loadDashboard().catch((error) => {
   console.error("[OWNER DASHBOARD ERROR]", error);
 
