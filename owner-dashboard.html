@@ -2393,17 +2393,23 @@ loading.textContent = "Owner profile loaded.";
           return;
         }
 
-        if (profile.role === "student") {
-          window.location.replace("./student-dashboard.html");
-          return;
-        }
+      const role = String(profile.role || "").trim().toLowerCase();
 
-        if (profile.role !== "owner") {
-          await signOut();
-          window.location.replace("./auth.html");
-          return;
-        }
+if (role === "student") {
+  window.location.replace("./student-dashboard.html");
+  return;
+}
 
+if (role !== "owner") {
+  loading.hidden = true;
+
+  showNotice(
+    `This account does not have the owner role. Current role: "${role || "not set"}". Please check your account role.`,
+    "error"
+  );
+
+  return;
+}
         currentUser = user;
 
         field("welcome-title").textContent =
