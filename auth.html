@@ -576,6 +576,95 @@
   color: #54e39b;
 }
 
+/* HostelHub green login improvements */
+:root {
+  --pink: #35b879;
+  --pink-dark: #105532;
+}
+
+.back-link {
+  color: #75dba4;
+}
+
+.back-link:hover {
+  color: #ffffff;
+}
+
+.intro h1 {
+  color: #ffffff;
+  text-shadow: 0 4px 25px rgba(53, 184, 121, 0.18);
+}
+
+.panel {
+  border-top: 2px solid #35b879;
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, .35),
+    0 0 35px rgba(53, 184, 121, .10);
+}
+
+.panel::before {
+  background: rgba(53, 184, 121, .12);
+}
+
+.tab.active {
+  background: linear-gradient(135deg, #197647, #105532);
+  box-shadow: 0 5px 20px rgba(25, 118, 71, .25);
+}
+
+input:focus {
+  border-color: #35b879;
+  box-shadow: 0 0 0 3px rgba(53, 184, 121, .15);
+}
+
+.submit {
+  background: linear-gradient(110deg, #105532, #197647, #35b879);
+  box-shadow: 0 8px 25px rgba(25, 118, 71, .25);
+}
+
+.submit:hover {
+  box-shadow: 0 12px 30px rgba(25, 118, 71, .35);
+}
+
+/* Password visibility control */
+.password-input-wrap {
+  position: relative;
+}
+
+.password-input-wrap input {
+  padding-right: 54px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #a9cbb7;
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  background: rgba(53, 184, 121, .12);
+  color: #65df9b;
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid #35b879;
+  outline-offset: 2px;
+}
+
+.password-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
   </style>
 </head>
 
@@ -696,21 +785,44 @@
             autocomplete="email" placeholder="Enter your email" required>
         </div>
 
-        <div class="field">
-          <label for="password">Password</label>
-          <input id="password" name="password" type="password"
-            autocomplete="current-password" placeholder="Enter your password"
-            minlength="8" required>
-          
-<div id="password-guidance" class="password-guidance" hidden>
-  <p class="password-heading">Password requirements</p>
-  <p id="pw-length">○ At least 8 characters</p>
-  <p id="pw-upper">○ One uppercase letter (A–Z)</p>
-  <p id="pw-lower">○ One lowercase letter (a–z)</p>
-  <p id="pw-number">○ One number (0–9)</p>
-  <p id="pw-special">○ One special character (!@#$...)</p>
+
+<div class="field">
+  <label for="password">Password</label>
+
+  <div class="password-input-wrap">
+    <input id="password" name="password" type="password"
+      autocomplete="current-password"
+      placeholder="Enter your password"
+      minlength="8" required>
+
+    <button
+      class="password-toggle"
+      id="toggle-password"
+      type="button"
+      aria-label="Show password"
+      aria-pressed="false"
+      title="Show password">
+
+      <svg viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true">
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+    </button>
+  </div>
+
+  <div id="password-guidance" class="password-guidance" hidden>
+    <p class="password-heading">Password requirements</p>
+    <p id="pw-length">○ At least 8 characters</p>
+    <p id="pw-upper">○ One uppercase letter (A–Z)</p>
+    <p id="pw-lower">○ One lowercase letter (a–z)</p>
+    <p id="pw-number">○ One number (0–9)</p>
+    <p id="pw-special">○ One special character (!@#$...)</p>
+  </div>
 </div>
-        </div>
+
 
         <button class="submit" id="submit-button" type="submit">
           Sign in
