@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Sign in or create your HostelHub student account.">
+  <meta name="theme-color" content="#111719">
   <title>Sign in | HostelHub</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,193 +13,15 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-  
-/* Password guidance */
-.password-guidance {
-  margin-top: 10px;
-  padding: 12px 14px;
-  border: 1px solid rgba(53, 217, 138, 0.22);
-  border-radius: 12px;
-  background: rgba(53, 217, 138, 0.06);
-  font-size: 12px;
-}
-
-.password-heading {
-  margin: 0 0 8px;
-  color: #a8eec5;
-  font-weight: 700;
-}
-
-.password-guidance p:not(.password-heading) {
-  margin: 5px 0;
-  color: #c0c9c4;
-}
-
-.password-guidance p.valid {
-  color: #54e39b;
-}
-
-/* Professional animated green light bulb */
-.bulb-scene {
-  --bulb-brightness: 1;
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 165px;
-  margin: -5px 0 18px;
-  overflow: hidden;
-}
-
-.bulb-halo {
-  position: absolute;
-  z-index: -1;
-  width: 145px;
-  height: 115px;
-  top: 5px;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse,
-    rgba(53, 184, 121, .38) 0%,
-    rgba(53, 184, 121, .12) 40%,
-    transparent 72%
-  );
-  filter: blur(15px);
-  opacity: var(--bulb-brightness);
-  transform: scale(var(--bulb-brightness));
-  transition: opacity .8s ease, transform .8s ease;
-}
-
-.bulb-icon {
-  width: 75px;
-  height: 100px;
-  overflow: visible;
-  filter:
-    drop-shadow(0 0 calc(5px * var(--bulb-brightness))
-      rgba(53, 184, 121, .7))
-    drop-shadow(0 0 calc(22px * var(--bulb-brightness))
-      rgba(53, 184, 121, .42));
-  transform-origin: 50% 85%;
-  animation: bulbFloat 4s ease-in-out infinite;
-  transition: filter .8s ease;
-}
-
-.bulb-glass {
-  opacity: calc(.65 + .35 * var(--bulb-brightness));
-  transition: opacity .8s ease;
-}
-
-.bulb-rays {
-  opacity: var(--bulb-brightness);
-  transform-origin: center;
-  animation: rayPulse 3s ease-in-out infinite;
-  transition: opacity .8s ease;
-}
-
-.bulb-filament {
-  filter: drop-shadow(0 0 4px rgba(255, 255, 220, .9));
-}
-
-.bulb-caption {
-  margin-top: 7px;
-  color: #b8d9c4;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .4px;
-  text-align: center;
-  transition: color .5s ease, transform .5s ease;
-}
-
-
-/* Sign-in: emerald green */
-.bulb-scene.signin-mode {
-  --bulb-brightness: 0.8;
-  --bulb-color: #35d98a;
-  --bulb-glow: rgba(53, 217, 138, 0.55);
-}
-
-/* Create account: warm gold */
-.bulb-scene.register-mode {
-  --bulb-brightness: 1.35;
-  --bulb-color: #ffd166;
-  --bulb-glow: rgba(255, 209, 102, 0.7);
-}
-
-/* Smoothly change the bulb's glow */
-.bulb-halo {
-  background: radial-gradient(
-    ellipse,
-    var(--bulb-glow, rgba(53, 217, 138, 0.55)) 0%,
-    transparent 72%
-  );
-  transition: background 0.8s ease, opacity 0.8s ease,
-    transform 0.8s ease;
-}
-
-/* Change the glass color */
-.bulb-glass {
-  fill: var(--bulb-color, #35d98a);
-  transition: fill 0.8s ease, opacity 0.8s ease;
-}
-
-/* Change the light rays */
-.bulb-rays {
-  stroke: var(--bulb-color, #35d98a);
-  transition: stroke 0.8s ease, opacity 0.8s ease;
-}
-
-/* Change the light around the bulb */
-.bulb-icon {
-  filter: drop-shadow(
-    0 0 8px var(--bulb-glow, rgba(53, 217, 138, 0.55))
-  ) drop-shadow(
-    0 0 24px var(--bulb-glow, rgba(53, 217, 138, 0.55))
-  );
-  transition: filter 0.8s ease;
-}
-
-/* Match the caption to the current mode */
-.bulb-scene.signin-mode .bulb-caption {
-  color: #75e8a5;
-}
-
-.bulb-scene.register-mode .bulb-caption {
-  color: #ffd166;
-}
-
-@keyframes bulbFloat {
-  0%, 100% { transform: translateY(0) rotate(-1deg); }
-  50% { transform: translateY(-5px) rotate(1deg); }
-}
-
-@keyframes rayPulse {
-  0%, 100% { opacity: .55; }
-  50% { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bulb-icon,
-  .bulb-rays {
-    animation: none;
-  }
-
-  .bulb-halo,
-  .bulb-icon,
-  .bulb-caption {
-    transition: none;
-  }
-}
-    
-  :root {
-  --green: #197647;
-  --green-dark: #105532;
-  --green-light: #35b879;
-  --ink: #f7f4f8;
-  --muted: #bcb5c3;
-  --glass: rgba(21, 25, 27, .78);
-}
+    :root {
+      --green: #197647;
+      --green-dark: #105532;
+      --green-light: #35b879;
+      --green-glow: rgba(53, 184, 121, .18);
+      --ink: #f7f4f8;
+      --muted: #bcb5c3;
+      --glass: rgba(21, 25, 27, .82);
+    }
 
     * {
       box-sizing: border-box;
@@ -228,7 +51,7 @@
     body::before {
       background:
         radial-gradient(ellipse at 25% 35%,
-          rgba(223, 42, 112, .48), transparent 38%),
+          rgba(53, 184, 121, .22), transparent 38%),
         radial-gradient(ellipse at 78% 58%,
           rgba(34, 104, 74, .36), transparent 38%);
       animation: ambientDrift 13s ease-in-out infinite alternate;
@@ -237,10 +60,11 @@
     body::after {
       background:
         radial-gradient(ellipse at 55% 95%,
-          rgba(132, 31, 87, .25), transparent 42%);
+          rgba(25, 118, 71, .18), transparent 42%);
       animation: ambientDrift 17s ease-in-out infinite alternate-reverse;
     }
 
+    /* Navigation */
     header {
       background: rgba(12, 17, 19, .65);
       border-bottom: 1px solid rgba(255, 255, 255, .08);
@@ -275,12 +99,12 @@
       height: 38px;
       border-radius: 12px;
       color: #fff;
-      background: linear-gradient(135deg, var(--pink), #9d205b);
-      box-shadow: 0 0 25px rgba(240, 45, 131, .25);
+      background: linear-gradient(135deg, var(--green), var(--green-light));
+      box-shadow: 0 0 25px rgba(53, 184, 121, .22);
     }
 
     .back-link {
-      color: #f4b8d2;
+      color: #75dba4;
       text-decoration: none;
       font-weight: 700;
       font-size: 14px;
@@ -292,6 +116,7 @@
       transform: translateX(-2px);
     }
 
+    /* Main layout */
     main {
       width: min(460px, 92%);
       margin: 42px auto 30px;
@@ -306,9 +131,10 @@
 
     .intro h1 {
       margin: 0 0 10px;
+      color: #fff;
       font-size: clamp(28px, 5vw, 36px);
       letter-spacing: -1.2px;
-      text-shadow: 0 4px 28px rgba(240, 45, 131, .12);
+      text-shadow: 0 4px 25px rgba(53, 184, 121, .18);
     }
 
     .intro p {
@@ -317,17 +143,18 @@
       line-height: 1.7;
     }
 
+    /* Authentication panel */
     .panel {
       position: relative;
       overflow: hidden;
       background: var(--glass);
       padding: clamp(22px, 5vw, 34px);
       border: 1px solid rgba(255, 255, 255, .16);
-      border-top: 2px solid rgba(240, 45, 131, .8);
+      border-top: 2px solid var(--green-light);
       border-radius: 22px;
       box-shadow:
         0 28px 80px rgba(0, 0, 0, .35),
-        0 0 45px rgba(240, 45, 131, .08);
+        0 0 35px rgba(53, 184, 121, .10);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       animation: cardFloat 6s ease-in-out infinite,
@@ -342,11 +169,56 @@
       width: 190px;
       height: 190px;
       border-radius: 50%;
-      background: rgba(240, 45, 131, .12);
+      background: rgba(53, 184, 121, .12);
       filter: blur(28px);
       pointer-events: none;
     }
 
+    /* HostelHub brand header */
+    .brand-header {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      padding: 12px 10px 28px;
+      animation: brandFadeIn .6s ease both;
+    }
+
+    .brand-icon {
+      width: 62px;
+      height: 62px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      color: #fff;
+      background: linear-gradient(135deg, #197647, #35b879);
+      box-shadow: 0 8px 25px rgba(25, 118, 71, .3);
+    }
+
+    .brand-icon svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    .brand-name {
+      margin: 3px 0 0;
+      color: #fff;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -.7px;
+    }
+
+    .brand-tagline {
+      margin: 0;
+      color: #a9cbb7;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* Sign in / Create account tabs */
     .tabs {
       position: relative;
       display: grid;
@@ -383,11 +255,12 @@
 
     .tab.active {
       color: #fff;
-      background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
       border-color: rgba(255, 255, 255, .12);
-      box-shadow: 0 5px 20px rgba(240, 45, 131, .24);
+      box-shadow: 0 5px 20px rgba(25, 118, 71, .25);
     }
 
+    /* Form fields */
     .field {
       margin-bottom: 17px;
       animation: fieldIn .28s ease both;
@@ -422,13 +295,80 @@
 
     input:focus {
       outline: none;
-      border-color: var(--pink);
+      border-color: var(--green-light);
       background: rgba(5, 9, 10, .48);
-      box-shadow:
-        0 0 0 3px rgba(240, 45, 131, .14),
-        0 0 22px rgba(240, 45, 131, .08);
+      box-shadow: 0 0 0 3px rgba(53, 184, 121, .15);
     }
 
+    /* Password visibility */
+    .password-input-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .password-input-wrap input {
+      padding-right: 54px;
+    }
+
+    .password-toggle {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: #a9cbb7;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .password-toggle:hover {
+      background: rgba(53, 184, 121, .12);
+      color: var(--green-light);
+    }
+
+    .password-toggle:focus-visible {
+      outline: 2px solid var(--green-light);
+      outline-offset: 2px;
+    }
+
+    .password-toggle svg {
+      width: 21px;
+      height: 21px;
+      pointer-events: none;
+    }
+
+    /* Password guidance */
+    .password-guidance {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border: 1px solid rgba(53, 217, 138, .22);
+      border-radius: 12px;
+      background: rgba(53, 217, 138, .06);
+      font-size: 12px;
+    }
+
+    .password-heading {
+      margin: 0 0 8px;
+      color: #a8eec5;
+      font-weight: 700;
+    }
+
+    .password-guidance p:not(.password-heading) {
+      margin: 5px 0;
+      color: #c0c9c4;
+    }
+
+    .password-guidance p.valid {
+      color: #54e39b;
+    }
+
+    /* Submit button */
     .submit {
       width: 100%;
       min-height: 49px;
@@ -436,7 +376,7 @@
       border: 1px solid rgba(255, 255, 255, .14);
       border-radius: 10px;
       background: linear-gradient(
-        110deg, var(--pink-dark), var(--pink), #f34e9a
+        110deg, #105532, #197647, #35b879
       );
       background-size: 180% 100%;
       color: #fff;
@@ -444,7 +384,7 @@
       font-weight: 800;
       font-size: 15px;
       cursor: pointer;
-      box-shadow: 0 8px 25px rgba(240, 45, 131, .2);
+      box-shadow: 0 8px 25px rgba(25, 118, 71, .25);
       transition:
         background-position .35s ease,
         transform .25s ease,
@@ -454,7 +394,7 @@
     .submit:hover {
       background-position: 100% 0;
       transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(240, 45, 131, .3);
+      box-shadow: 0 12px 30px rgba(25, 118, 71, .35);
     }
 
     .submit:active {
@@ -467,6 +407,7 @@
       transform: none;
     }
 
+    /* Messages */
     .message {
       display: none;
       margin: 16px 0 0;
@@ -514,6 +455,7 @@
       display: none !important;
     }
 
+    /* Animations */
     @keyframes ambientDrift {
       from { transform: translate3d(-2%, -1%, 0) scale(1); }
       to { transform: translate3d(3%, 2%, 0) scale(1.08); }
@@ -534,6 +476,17 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    @keyframes brandFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     @media (max-width: 480px) {
       .nav { min-height: 64px; }
       .brand { font-size: 19px; }
@@ -550,120 +503,6 @@
         transition-duration: .01ms !important;
       }
     }
-    
-/* Password guidance */
-.password-guidance {
-  margin-top: 10px;
-  padding: 12px 14px;
-  border: 1px solid rgba(53, 217, 138, 0.22);
-  border-radius: 12px;
-  background: rgba(53, 217, 138, 0.06);
-  font-size: 12px;
-}
-
-.password-heading {
-  margin: 0 0 8px;
-  color: #a8eec5;
-  font-weight: 700;
-}
-
-.password-guidance p:not(.password-heading) {
-  margin: 5px 0;
-  color: #c0c9c4;
-}
-
-.password-guidance p.valid {
-  color: #54e39b;
-}
-
-/* HostelHub green login improvements */
-:root {
-  --pink: #35b879;
-  --pink-dark: #105532;
-}
-
-.back-link {
-  color: #75dba4;
-}
-
-.back-link:hover {
-  color: #ffffff;
-}
-
-.intro h1 {
-  color: #ffffff;
-  text-shadow: 0 4px 25px rgba(53, 184, 121, 0.18);
-}
-
-.panel {
-  border-top: 2px solid #35b879;
-  box-shadow:
-    0 28px 80px rgba(0, 0, 0, .35),
-    0 0 35px rgba(53, 184, 121, .10);
-}
-
-.panel::before {
-  background: rgba(53, 184, 121, .12);
-}
-
-.tab.active {
-  background: linear-gradient(135deg, #197647, #105532);
-  box-shadow: 0 5px 20px rgba(25, 118, 71, .25);
-}
-
-input:focus {
-  border-color: #35b879;
-  box-shadow: 0 0 0 3px rgba(53, 184, 121, .15);
-}
-
-.submit {
-  background: linear-gradient(110deg, #105532, #197647, #35b879);
-  box-shadow: 0 8px 25px rgba(25, 118, 71, .25);
-}
-
-.submit:hover {
-  box-shadow: 0 12px 30px rgba(25, 118, 71, .35);
-}
-
-/* Password visibility control */
-.password-input-wrap {
-  position: relative;
-  width: 100%;
-}
-
-.password-input-wrap input {
-  width: 100%;
-  padding-right: 54px;
-}
-
-.password-toggle {
-  position: absolute;
-  top: 50%;
-  right: 10px;
-  transform: translateY(-50%);
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  border: none;
-  border-radius: 8px;
-  background: transparent;
-  color: #a9cbb7;
-  cursor: pointer;
-  z-index: 10;
-  pointer-events: auto;
-}
-
-.password-toggle:hover {
-  background: rgba(53, 184, 121, 0.12);
-  color: #35b879;
-}
-
-.password-toggle svg {
-  width: 21px;
-  height: 21px;
-  pointer-events: none;
-}
   </style>
 </head>
 
@@ -674,6 +513,7 @@ input:focus {
         <span class="brand-mark">H</span>
         <span>HostelHub</span>
       </a>
+
       <a class="back-link" href="./index.html">
         ← Back to accommodation
       </a>
@@ -683,76 +523,38 @@ input:focus {
   <main>
     <div class="intro">
       <h1 id="page-title">Welcome back</h1>
-      <p>Sign in to continue with HostelHub.</p>
+      <p id="intro-description">
+        Sign in to continue with HostelHub.
+      </p>
     </div>
 
     <section class="panel" aria-label="Account access">
-      
-<div class="bulb-scene" id="bulb-scene">
-  <div class="bulb-halo"></div>
 
-  <svg class="bulb-icon" id="auth-bulb"
-       viewBox="0 0 100 120"
-       role="img"
-       aria-label="Animated glowing light bulb">
-    <defs>
-      <linearGradient id="glassGradient" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#eafff1"/>
-        <stop offset="45%" stop-color="#75e8a5"/>
-        <stop offset="100%" stop-color="#198754"/>
-      </linearGradient>
-      <linearGradient id="baseGradient" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#a7b9ae"/>
-        <stop offset="50%" stop-color="#f1fff6"/>
-        <stop offset="100%" stop-color="#7c9686"/>
-      </linearGradient>
-    </defs>
+      <!-- HostelHub brand identity -->
+      <div class="brand-header" id="bulb-scene">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.7"
+               stroke-linecap="round"
+               stroke-linejoin="round"
+               aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5"/>
+            <path d="M5.5 9.5V21h13V9.5"/>
+            <path d="M9 21v-7h6v7"/>
+            <path d="M9 10h.01M15 10h.01"/>
+          </svg>
+        </div>
 
-    
-<path class="bulb-rays"
-  d="M50 5V0 M17 20L10 13 M83 20L90 13
-     M7 49H0 M93 49H100"
-  fill="none"
-  stroke="var(--bulb-color, #35d98a)"
-  stroke-width="3"
-  stroke-linecap="round"/>
+        <h2 class="brand-name">HostelHub</h2>
 
-<path class="bulb-glass"
-  d="M28 61C17 52 15 37 22 25
-     C29 12 42 9 50 9
-     C65 9 79 21 79 39
-     C79 49 74 57 66 64
-     C62 68 61 73 61 78H39
-     C39 71 36 66 28 61Z"
-  fill="var(--bulb-color, #35d98a)"
-  stroke="#eafff1"
-  stroke-width="2"/>
+        <p class="brand-tagline" id="bulb-caption">
+          Find a place that feels like yours.
+        </p>
+      </div>
 
-    <path d="M34 31C37 23 43 20 49 20"
-      fill="none" stroke="#ffffff" stroke-width="4"
-      stroke-linecap="round" opacity=".8"/>
-
-    <path class="bulb-filament"
-      d="M39 43L44 55L50 42L56 55L61 43"
-      fill="none" stroke="#fffbd0" stroke-width="2.5"
-      stroke-linecap="round" stroke-linejoin="round"/>
-
-    <path d="M39 77H61V84H39Z"
-      fill="url(#baseGradient)" stroke="#d7e9dd" stroke-width="1.5"/>
-
-    <path d="M40 87H60 M41 92H59 M44 97H56"
-      stroke="url(#baseGradient)" stroke-width="4"
-      stroke-linecap="round"/>
-
-    <path d="M45 102H55L52 108H48Z"
-      fill="#b7d4c2"/>
-  </svg>
-
-  <div class="bulb-caption" id="bulb-caption">
-    A brighter way to find your space
-  </div>
-</div>
-
+      <!-- Account tabs -->
       <div class="tabs" role="tablist" aria-label="Account action">
         <button class="tab active" id="signin-tab" type="button"
           role="tab" aria-selected="true">
@@ -765,63 +567,65 @@ input:focus {
         </button>
       </div>
 
+      <!-- Authentication form -->
       <form id="auth-form">
         <div class="field" id="name-field" hidden>
           <label for="full-name">Full name</label>
           <input id="full-name" name="fullName"
-            autocomplete="name" placeholder="Enter your full name">
+            autocomplete="name"
+            placeholder="Enter your full name">
         </div>
 
         <div class="field" id="phone-field" hidden>
           <label for="phone">Phone number</label>
           <input id="phone" name="phone" type="tel"
-            autocomplete="tel" placeholder="e.g. 09XXXXXXXX">
+            autocomplete="tel"
+            placeholder="e.g. 09XXXXXXXX">
         </div>
 
         <div class="field">
           <label for="email">Email address</label>
           <input id="email" name="email" type="email"
-            autocomplete="email" placeholder="Enter your email" required>
+            autocomplete="email"
+            placeholder="Enter your email" required>
         </div>
 
+        <div class="field">
+          <label for="password">Password</label>
 
-<div class="field">
-  <label for="password">Password</label>
+          <div class="password-input-wrap">
+            <input id="password" name="password" type="password"
+              autocomplete="current-password"
+              placeholder="Enter your password"
+              minlength="8" required>
 
-  <div class="password-input-wrap">
-    <input id="password" name="password" type="password"
-      autocomplete="current-password"
-      placeholder="Enter your password"
-      minlength="8" required>
+            <button
+              class="password-toggle"
+              id="toggle-password"
+              type="button"
+              aria-label="Show password"
+              aria-pressed="false"
+              title="Show password">
 
-    <button
-      class="password-toggle"
-      id="toggle-password"
-      type="button"
-      aria-label="Show password"
-      aria-pressed="false"
-      title="Show password">
+              <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
 
-      <svg viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round"
-        aria-hidden="true">
-        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
-        <circle cx="12" cy="12" r="3"/>
-      </svg>
-    </button>
-  </div>
-
-  <div id="password-guidance" class="password-guidance" hidden>
-    <p class="password-heading">Password requirements</p>
-    <p id="pw-length">○ At least 8 characters</p>
-    <p id="pw-upper">○ One uppercase letter (A–Z)</p>
-    <p id="pw-lower">○ One lowercase letter (a–z)</p>
-    <p id="pw-number">○ One number (0–9)</p>
-    <p id="pw-special">○ One special character (!@#$...)</p>
-  </div>
-</div>
-
+          <div id="password-guidance" class="password-guidance" hidden>
+            <p class="password-heading">Password requirements</p>
+            <p id="pw-length">○ At least 8 characters</p>
+            <p id="pw-upper">○ One uppercase letter (A–Z)</p>
+            <p id="pw-lower">○ One lowercase letter (a–z)</p>
+            <p id="pw-number">○ One number (0–9)</p>
+            <p id="pw-special">○ One special character (!@#$...)</p>
+          </div>
+        </div>
 
         <button class="submit" id="submit-button" type="submit">
           Sign in
@@ -845,7 +649,8 @@ input:focus {
     import {
       registerStudent,
       signIn,
-      getMyProfile
+      getMyProfile,
+      signOut
     } from "./js/auth.js";
 
     const form = document.getElementById("auth-form");
@@ -858,97 +663,107 @@ input:focus {
     const email = document.getElementById("email");
     const password = document.getElementById("password");
     const togglePassword = document.getElementById("toggle-password");
-
-if (togglePassword && password) {
-  togglePassword.addEventListener("click", function () {
-    const isHidden = password.type === "password";
-
-    password.type = isHidden ? "text" : "password";
-
-    togglePassword.setAttribute(
-      "aria-label",
-      isHidden ? "Hide password" : "Show password"
-    );
-
-    togglePassword.title = isHidden
-      ? "Hide password"
-      : "Show password";
-  });
-}
     const submitButton = document.getElementById("submit-button");
     const message = document.getElementById("message");
     const pageTitle = document.getElementById("page-title");
+    const introDescription = document.getElementById("intro-description");
+    const passwordGuidance = document.getElementById("password-guidance");
+    const brandCaption = document.getElementById("bulb-caption");
 
     let mode = "signin";
-    
-const passwordGuidance = document.getElementById("password-guidance");
 
-const passwordChecks = [
-  {
-    id: "pw-length",
-    label: "At least 8 characters",
-    test: value => value.length >= 8
-  },
-  {
-    id: "pw-upper",
-    label: "One uppercase letter (A–Z)",
-    test: value => /[A-Z]/.test(value)
-  },
-  {
-    id: "pw-lower",
-    label: "One lowercase letter (a–z)",
-    test: value => /[a-z]/.test(value)
-  },
-  {
-    id: "pw-number",
-    label: "One number (0–9)",
-    test: value => /[0-9]/.test(value)
-  },
-  {
-    id: "pw-special",
-    label: "One special character (!@#$...)",
-    test: value => /[^A-Za-z0-9]/.test(value)
-  }
-];
+    // Show or hide password.
+    if (togglePassword && password) {
+      togglePassword.addEventListener("click", function () {
+        const isHidden = password.type === "password";
 
-function updatePasswordGuidance() {
-  const value = password.value;
+        password.type = isHidden ? "text" : "password";
 
-  passwordChecks.forEach(check => {
-    const item = document.getElementById(check.id);
-    if (!item) return;
+        togglePassword.setAttribute(
+          "aria-label",
+          isHidden ? "Hide password" : "Show password"
+        );
 
-    const valid = check.test(value);
-    item.classList.toggle("valid", valid);
-    item.textContent = `${valid ? "✓" : "○"} ${check.label}`;
-  });
-}
+        togglePassword.setAttribute(
+          "aria-pressed",
+          String(isHidden)
+        );
 
-password.addEventListener("input", updatePasswordGuidance);
+        togglePassword.title = isHidden
+          ? "Hide password"
+          : "Show password";
+      });
+    }
+
+    // Password strength requirements.
+    const passwordChecks = [
+      {
+        id: "pw-length",
+        label: "At least 8 characters",
+        test: value => value.length >= 8
+      },
+      {
+        id: "pw-upper",
+        label: "One uppercase letter (A–Z)",
+        test: value => /[A-Z]/.test(value)
+      },
+      {
+        id: "pw-lower",
+        label: "One lowercase letter (a–z)",
+        test: value => /[a-z]/.test(value)
+      },
+      {
+        id: "pw-number",
+        label: "One number (0–9)",
+        test: value => /[0-9]/.test(value)
+      },
+      {
+        id: "pw-special",
+        label: "One special character (!@#$...)",
+        test: value => /[^A-Za-z0-9]/.test(value)
+      }
+    ];
+
+    function updatePasswordGuidance() {
+      const value = password.value;
+
+      passwordChecks.forEach(check => {
+        const item = document.getElementById(check.id);
+        if (!item) return;
+
+        const valid = check.test(value);
+        item.classList.toggle("valid", valid);
+        item.textContent = `${valid ? "✓" : "○"} ${check.label}`;
+      });
+    }
+
+    password.addEventListener("input", updatePasswordGuidance);
 
     function showMessage(text, type) {
       message.textContent = text;
       message.className = "message show " + type;
     }
 
+    // Switch between sign-in and registration.
     function setMode(nextMode) {
       mode = nextMode;
+
       const registering = mode === "register";
+
       passwordGuidance.hidden = !registering;
-password.setAttribute(
-  "autocomplete",
-  registering ? "new-password" : "current-password"
-);
-updatePasswordGuidance();
+
+      password.setAttribute(
+        "autocomplete",
+        registering ? "new-password" : "current-password"
+      );
+
+      updatePasswordGuidance();
+
       nameField.hidden = !registering;
       phoneField.hidden = !registering;
 
       fullName.required = registering;
       phone.required = registering;
-
-      password.autocomplete = registering
-        ? "new-password"
-        : "current-password";
 
       signinTab.classList.toggle("active", !registering);
       registerTab.classList.toggle("active", registering);
@@ -960,61 +775,58 @@ updatePasswordGuidance();
         ? "Create your account"
         : "Welcome back";
 
+      introDescription.textContent = registering
+        ? "Join HostelHub and find your next accommodation."
+        : "Sign in to continue with HostelHub.";
+
       submitButton.textContent = registering
         ? "Create student account"
         : "Sign in";
 
-     
+      if (brandCaption) {
+        brandCaption.textContent = registering
+          ? "Your next chapter starts here."
+          : "Find a place that feels like yours.";
+      }
+
       message.className = "message";
       message.textContent = "";
-
-      // Update the animated bulb when switching between modes.
-      const bulbScene = document.getElementById("bulb-scene");
-      const bulbCaption = document.getElementById("bulb-caption");
-
-      if (bulbScene && bulbCaption) {
-        bulbScene.classList.toggle("register-mode", registering);
-        bulbScene.classList.toggle("signin-mode", !registering);
-
-        bulbCaption.textContent = registering
-          ? "Your next chapter starts here"
-          : "Welcome back to your space";
-      }
     }
-
 
     signinTab.addEventListener("click", () => setMode("signin"));
     registerTab.addEventListener("click", () => setMode("register"));
 
-    // Allow the homepage's Create account link to open registration directly.
-    if (window.location.hash === "#register") {
-      setMode("register");
-    }
-        setMode(mode);
+    // Support direct links to the registration tab.
+    setMode(
+      window.location.hash === "#register"
+        ? "register"
+        : "signin"
+    );
 
+    // Submit authentication form.
     form.addEventListener("submit", async event => {
       event.preventDefault();
-      
-if (mode === "register") {
-  const passwordIsStrong = passwordChecks.every(
-    check => check.test(password.value)
-  );
 
-  if (!passwordIsStrong) {
-    showMessage(
-      "Please meet all password requirements before creating your account.",
-      "error"
-    );
-    updatePasswordGuidance();
-    password.focus();
-    return;
-  }
-}
+      if (mode === "register") {
+        const passwordIsStrong = passwordChecks.every(
+          check => check.test(password.value)
+        );
 
-submitButton.disabled = true;
+        if (!passwordIsStrong) {
+          showMessage(
+            "Please meet all password requirements before creating your account.",
+            "error"
+          );
+
+          updatePasswordGuidance();
+          password.focus();
+          return;
+        }
+      }
 
       submitButton.disabled = true;
       message.className = "message";
+      message.textContent = "";
 
       try {
         if (mode === "register") {
@@ -1031,6 +843,7 @@ submitButton.disabled = true;
             "student accounts.",
             "success"
           );
+
         } else {
           await signIn(email.value, password.value);
 
@@ -1044,25 +857,30 @@ submitButton.disabled = true;
             );
             return;
           }
-if (profile.role === "owner") {
-  window.location.href = "./owner-dashboard.html";
-} else if (profile.role === "student") {
-  window.location.href = "./student-dashboard.html";
-} else {
-  await import("./js/auth.js").then(({ signOut }) => signOut());
 
-  showMessage(
-    "Your account role is not recognized. Please contact " +
-    "the site administrator.",
-    "error"
-  );
-}
+          if (profile.role === "owner") {
+            window.location.href = "./owner-dashboard.html";
+
+          } else if (profile.role === "student") {
+            window.location.href = "./student-dashboard.html";
+
+          } else {
+            await signOut();
+
+            showMessage(
+              "Your account role is not recognized. Please contact " +
+              "the site administrator.",
+              "error"
+            );
+          }
         }
+
       } catch (error) {
         showMessage(
           error?.message || "Something went wrong. Please try again.",
           "error"
         );
+
       } finally {
         submitButton.disabled = false;
       }
